@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   useForm,
   useFormContext,
@@ -6,6 +6,8 @@ import {
   FormProvider,
   type FieldPath,
 } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+import { format, isValid, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 import { Card, FieldLabel } from '@/ui/Card';
 import { Button } from '@/ui/Button';
@@ -27,7 +29,18 @@ const defaultValues: FormValues = {
 };
 
 export function LogPage() {
-  const date = todayKey();
+  const { date: dateParam } = useParams();
+  const nav = useNavigate();
+  const today = todayKey();
+  const date = dateParam ?? today;
+  const isEditingPast = date !== today;
+
+  useEffect(() => {
+    if (dateParam && (!isValid(parseISO(dateParam)) || dateParam > today)) {
+      nav('/', { replace: true });
+    }
+  }, [dateParam, today, nav]);
+
   const methods = useForm<FormValues>({ defaultValues });
   const {
     control,
@@ -36,23 +49,44 @@ export function LogPage() {
     formState: { isDirty, isSubmitting },
   } = methods;
 
+  const loadedDate = useRef(date);
   useEffect(() => {
     dailyLogRepo.get(date).then((existing) => {
-      if (existing) reset({ levers: existing.levers, responses: existing.responses });
+      if (existing) {
+        reset({ levers: existing.levers, responses: existing.responses });
+      } else if (loadedDate.current !== date) {
+        // Navigated to a different date with no log — clear stale form values.
+        reset(defaultValues);
+      }
+      loadedDate.current = date;
     });
   }, [date, reset]);
 
   const onSubmit = handleSubmit(async (values) => {
     await dailyLogRepo.upsert(date, values.levers, values.responses);
-    toast.success('Logged for today');
+    toast.success(isEditingPast ? 'Updated' : 'Logged for today');
     reset(values);
+    if (isEditingPast) nav('/history');
   });
 
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit} className="space-y-6 pb-8">
-        <header className="flex items-baseline justify-between">
-          <h1 className="text-2xl font-semibold">Today</h1>
+        <header className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold">
+              {isEditingPast ? format(parseISO(date), 'EEE, MMM d') : 'Today'}
+            </h1>
+            {isEditingPast && (
+              <button
+                type="button"
+                onClick={() => nav('/history')}
+                className="text-xs text-slate-500 underline"
+              >
+                ← Back to history
+              </button>
+            )}
+          </div>
           <time className="text-sm text-slate-500">{date}</time>
         </header>
 
