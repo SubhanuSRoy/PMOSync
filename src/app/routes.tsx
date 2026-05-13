@@ -1,0 +1,20 @@
+import { createBrowserRouter } from 'react-router-dom';
+import { AppShell } from './shell/AppShell';
+
+const LogPage = () => <h1 className="text-xl font-semibold">Daily Log (Day 2)</h1>;
+const HistoryPage = () => <h1 className="text-xl font-semibold">History (Day 3)</h1>;
+const InsightsPage = () => <h1 className="text-xl font-semibold">Insights (Day 4)</h1>;
+const SettingsPage = () => <h1 className="text-xl font-semibold">Settings (Day 5)</h1>;
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <AppShell />,
+    children: [
+      { index: true, element: <LogPage /> },
+      { path: 'history', element: <HistoryPage /> },
+      { path: 'insights', element: <InsightsPage /> },
+      { path: 'settings', element: <SettingsPage /> },
+    ],
+  },
+]);
