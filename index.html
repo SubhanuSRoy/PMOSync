@@ -3,10 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#9d4edd" />
+    <meta name="theme-color" content="#724cf9" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>PMOSync</title>
+    <script>
+      // Apply saved theme before paint to avoid flash.
+      try {
+        var t = localStorage.getItem('pmosync.theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

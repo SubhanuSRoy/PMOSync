@@ -12,29 +12,38 @@ interface Props extends DayButtonProps {
 export function HeatDay({ day, modifiers, log, className, ...rest }: Props) {
   const score = log ? scoreFromLog(log) : undefined;
   const today = isToday(day.date);
+  const hot = score !== undefined && score >= 0.8;
 
   return (
     <button
       {...rest}
       className={cn(
-        'group relative aspect-square w-full rounded-lg',
+        'group relative aspect-square w-full rounded-xl',
         'flex items-center justify-center',
-        'text-[13px] font-medium tabular-nums',
-        'text-slate-700 dark:text-mauve-700',
-        'transition-all duration-150',
-        'hover:scale-[1.06] hover:z-10',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'text-[13px] font-semibold tabular-nums text-text-soft',
+        'transition-all duration-200',
+        'hover:scale-[1.08] hover:z-10',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
         heatmapBucket(score),
-        day.outside && 'opacity-30',
-        today && 'ring-2 ring-primary ring-offset-2 ring-offset-white dark:ring-offset-deep-amethyst-300',
-        today && 'text-primary dark:text-mauve font-bold',
-        modifiers.selected && 'outline-2 outline-primary outline-offset-1',
-        modifiers.disabled && 'opacity-25 hover:scale-100 cursor-not-allowed',
+        hot && 'text-white',
+        day.outside && 'opacity-25',
+        today &&
+          'ring-2 ring-primary ring-offset-2 ring-offset-surface !text-primary-strong',
+        today && hot && '!text-white',
+        modifiers.selected &&
+          'outline-2 outline-offset-2 outline-accent shadow-lg shadow-accent/30',
+        modifiers.disabled && 'opacity-30 hover:scale-100 cursor-not-allowed',
         className,
       )}
       aria-label={`${day.date.toDateString()}${log ? ', logged' : ', no entry'}`}
     >
       {day.date.getDate()}
+      {log && !hot && (
+        <span
+          className="absolute bottom-1 h-1 w-1 rounded-full bg-current opacity-50"
+          aria-hidden
+        />
+      )}
     </button>
   );
 }

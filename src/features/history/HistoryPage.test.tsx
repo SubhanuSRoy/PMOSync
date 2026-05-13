@@ -30,7 +30,7 @@ describe('HistoryPage', () => {
 
     await waitFor(() => {
       const btn = screen.getByLabelText(/, logged$/);
-      expect(btn.className).toMatch(/emerald/);
+      expect(btn.className).toMatch(/majorelle-blue/);
     });
   });
 

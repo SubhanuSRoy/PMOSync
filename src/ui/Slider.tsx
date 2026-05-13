@@ -29,11 +29,11 @@ export function Slider({
       max={max}
       step={step}
     >
-      <RSlider.Track className="relative h-1.5 grow rounded-full bg-slate-200 dark:bg-slate-800">
-        <RSlider.Range className="absolute h-full rounded-full bg-primary" />
+      <RSlider.Track className="relative h-2 grow rounded-full bg-surface-muted">
+        <RSlider.Range className="absolute h-full rounded-full bg-gradient-to-r from-primary to-accent" />
       </RSlider.Track>
       <RSlider.Thumb
-        className="block h-6 w-6 rounded-full border-2 border-primary bg-white shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="block h-6 w-6 rounded-full border-2 border-primary bg-surface shadow-md shadow-primary/30 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         aria-label={ariaLabel}
       />
     </RSlider.Root>

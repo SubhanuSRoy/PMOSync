@@ -1,15 +1,24 @@
 /**
- * Maps a 0..1 wellbeing score to a Tailwind class. Tuned for the
- * dark-amethyst (#10002b) background — dark-mode variants use higher
- * saturation/opacity so cells stay legible without screaming.
+ * Maps a 0..1 wellbeing score to a tinted background class.
+ * Built around the brand palette: dragonfruit signals struggle, amber a
+ * mixed day, vivid_royal/majorelle a good day. Light and dark variants
+ * are tuned to read on bg-bg / bg-surface respectively.
  */
 export function heatmapBucket(score: number | undefined): string {
   if (score === undefined) {
-    return 'bg-slate-100 ring-1 ring-inset ring-slate-200 dark:bg-mauve-200/5 dark:ring-mauve-200/10';
+    return 'bg-surface-muted ring-1 ring-inset ring-border';
   }
-  if (score < 0.2) return 'bg-rose-200 dark:bg-rose-500/35';
-  if (score < 0.4) return 'bg-orange-200 dark:bg-orange-500/35';
-  if (score < 0.6) return 'bg-amber-200 dark:bg-amber-400/30';
-  if (score < 0.8) return 'bg-emerald-200 dark:bg-emerald-500/40';
-  return 'bg-emerald-400 dark:bg-emerald-400/70';
+  if (score < 0.2) {
+    return 'bg-dragonfruit-800 ring-1 ring-inset ring-dragonfruit-700/40 dark:bg-dragonfruit-500/25 dark:ring-dragonfruit-500/30';
+  }
+  if (score < 0.4) {
+    return 'bg-dragonfruit-900 ring-1 ring-inset ring-dragonfruit-800/40 dark:bg-dragonfruit-500/15 dark:ring-dragonfruit-500/20';
+  }
+  if (score < 0.6) {
+    return 'bg-bright-amber-800 ring-1 ring-inset ring-bright-amber-600/40 dark:bg-bright-amber-500/20 dark:ring-bright-amber-500/25';
+  }
+  if (score < 0.8) {
+    return 'bg-majorelle-blue-800 ring-1 ring-inset ring-majorelle-blue-600/40 dark:bg-majorelle-blue-500/30 dark:ring-majorelle-blue-500/40';
+  }
+  return 'bg-majorelle-blue-500 text-white ring-1 ring-inset ring-majorelle-blue-400/60 dark:bg-majorelle-blue-600 dark:ring-majorelle-blue-500/50';
 }

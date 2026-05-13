@@ -26,17 +26,18 @@ export function SupplementsField({ value, onChange }: Props) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 p-2 dark:border-slate-700">
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface-muted p-2 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition">
       {value.map((tag) => (
         <span
           key={tag}
-          className="flex items-center gap-1 rounded-full bg-primary-soft px-3 py-1 text-xs text-primary"
+          className="flex items-center gap-1 rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary-strong"
         >
           {tag}
           <button
             type="button"
             onClick={() => onChange(value.filter((t) => t !== tag))}
             aria-label={`Remove ${tag}`}
+            className="rounded-full hover:bg-primary/10 p-0.5 transition"
           >
             <X className="h-3 w-3" />
           </button>
@@ -48,7 +49,7 @@ export function SupplementsField({ value, onChange }: Props) {
         onKeyDown={onKeyDown}
         onBlur={commit}
         placeholder={value.length ? '' : 'Inositol, Metformin, Vitamin D…'}
-        className="flex-1 min-w-[120px] bg-transparent text-sm outline-none"
+        className="flex-1 min-w-[120px] bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
         aria-label="Add supplement or medication"
       />
     </div>

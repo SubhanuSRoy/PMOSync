@@ -2,103 +2,115 @@
 @plugin 'tailwindcss-animate';
 
 @theme {
-  /* Brand palette — full scales from DesignPlan.md */
-  --color-dark-amethyst: #10002b;
-  --color-dark-amethyst-100: #030008;
-  --color-deep-amethyst00: #060010;
-  --color-dark-amethyst-300: #090018;
-  --color-dark-amethyst-400: #0c0021;
-  --color-dark-amethyst-500: #10002b;
-  --color-dark-amethyst-600: #310087;
-  --color-dark-amethyst-700: #5400e4;
-  --color-dark-amethyst-800: #8843ff;
-  --color-dark-amethyst-900: #c4a1ff;
+  /* ============================================================
+   * Brand palette — per DesignPlan.md
+   * ============================================================ */
 
-  --color-deep-amethyst: #240046;
-  --color-deep-amethyst-100: #07000e;
-  --color-deep-amethyst-200: #0f001d;
-  --color-deep-amethyst-300: #16002b;
-  --color-deep-amethyst-400: #1e0039;
-  --color-deep-amethyst-500: #240046;
-  --color-deep-amethyst-600: #52009f;
-  --color-deep-amethyst-700: #8000f7;
-  --color-deep-amethyst-800: #aa50ff;
-  --color-deep-amethyst-900: #d5a7ff;
+  --color-vivid-royal: #3a0ca3;
+  --color-vivid-royal-100: #0b0220;
+  --color-vivid-royal-200: #170541;
+  --color-vivid-royal-300: #220761;
+  --color-vivid-royal-400: #2e0a81;
+  --color-vivid-royal-500: #3a0ca3;
+  --color-vivid-royal-600: #4f11e0;
+  --color-vivid-royal-700: #7743f1;
+  --color-vivid-royal-800: #a582f6;
+  --color-vivid-royal-900: #d2c0fa;
 
-  --color-indigo-ink: #3c096c;
-  --color-indigo-ink-100: #0c0216;
-  --color-indigo-ink-200: #18042b;
-  --color-indigo-ink-300: #240541;
-  --color-indigo-ink-400: #300757;
-  --color-indigo-ink-500: #3c096c;
-  --color-indigo-ink-600: #650fb5;
-  --color-indigo-ink-700: #8d25ed;
-  --color-indigo-ink-800: #b36ef3;
-  --color-indigo-ink-900: #d9b6f9;
+  --color-majorelle-blue: #724cf9;
+  --color-majorelle-blue-100: #0f023f;
+  --color-majorelle-blue-200: #1f047f;
+  --color-majorelle-blue-300: #2e06be;
+  --color-majorelle-blue-400: #400ef8;
+  --color-majorelle-blue-500: #724cf9;
+  --color-majorelle-blue-600: #8e71fb;
+  --color-majorelle-blue-700: #ab94fc;
+  --color-majorelle-blue-800: #c7b8fd;
+  --color-majorelle-blue-900: #e3dbfe;
 
-  --color-indigo-velvet: #5a189a;
-  --color-indigo-velvet-100: #12051f;
-  --color-indigo-velvet-200: #240a3e;
-  --color-indigo-velvet-300: #360e5d;
-  --color-indigo-velvet-400: #47137c;
-  --color-indigo-velvet-500: #5a189a;
-  --color-indigo-velvet-600: #7a21d4;
-  --color-indigo-velvet-700: #9c53e4;
-  --color-indigo-velvet-800: #bd8ced;
-  --color-indigo-velvet-900: #dec6f6;
+  --color-dragonfruit: #f94e9b;
+  --color-dragonfruit-100: #3f021e;
+  --color-dragonfruit-200: #7e053b;
+  --color-dragonfruit-300: #bd0759;
+  --color-dragonfruit-400: #f60f77;
+  --color-dragonfruit-500: #f94e9b;
+  --color-dragonfruit-600: #fa71af;
+  --color-dragonfruit-700: #fb95c3;
+  --color-dragonfruit-800: #fcb8d7;
+  --color-dragonfruit-900: #fedceb;
 
-  --color-royal-violet: #7b2cbf;
-  --color-royal-violet-100: #180926;
-  --color-royal-violet-200: #31114c;
-  --color-royal-violet-300: #491a73;
-  --color-royal-violet-400: #622399;
-  --color-royal-violet-500: #7b2cbf;
-  --color-royal-violet-600: #954bd6;
-  --color-royal-violet-700: #b078e0;
-  --color-royal-violet-800: #caa5eb;
-  --color-royal-violet-900: #e5d2f5;
+  --color-bright-amber: #ffd21f;
+  --color-bright-amber-100: #392e00;
+  --color-bright-amber-200: #725b00;
+  --color-bright-amber-300: #ab8900;
+  --color-bright-amber-400: #e4b700;
+  --color-bright-amber-500: #ffd21f;
+  --color-bright-amber-600: #ffdb4b;
+  --color-bright-amber-700: #ffe478;
+  --color-bright-amber-800: #ffeda5;
+  --color-bright-amber-900: #fff6d2;
 
-  --color-lavender-purple: #9d4edd;
-  --color-lavender-purple-100: #200a33;
-  --color-lavender-purple-200: #401365;
-  --color-lavender-purple-300: #601d98;
-  --color-lavender-purple-400: #8127ca;
-  --color-lavender-purple-500: #9d4edd;
-  --color-lavender-purple-600: #b172e4;
-  --color-lavender-purple-700: #c596eb;
-  --color-lavender-purple-800: #d8b9f2;
-  --color-lavender-purple-900: #ecdcf8;
+  /* ============================================================
+   * Semantic tokens — auto-switch via CSS `light-dark()`.
+   * `color-scheme` (set below) is the lever — anything that
+   * controls it controls every semantic token at once.
+   *
+   *   • No data-theme attribute → follow OS via `light dark`
+   *   • data-theme="light"      → force light
+   *   • data-theme="dark"       → force dark
+   * ============================================================ */
 
-  --color-mauve-magic: #c77dff;
-  --color-mauve-magic-100: #2b004d;
-  --color-mauve-magic-200: #570099;
-  --color-mauve-magic-300: #8200e6;
-  --color-mauve-magic-400: #a733ff;
-  --color-mauve-magic-500: #c77dff;
-  --color-mauve-magic-600: #d399ff;
-  --color-mauve-magic-700: #deb3ff;
-  --color-mauve-magic-800: #e9ccff;
-  --color-mauve-magic-900: #f4e5ff;
+  --color-bg: light-dark(#fafaff, #0b0220);
+  --color-bg-elevated: light-dark(#ffffff, #170541);
+  --color-surface: light-dark(#ffffff, #170541);
+  --color-surface-muted: light-dark(#f4f1ff, #220761);
+  --color-text: light-dark(#1a1330, #e3dbfe);
+  --color-text-soft: light-dark(#44395f, #c7b8fd);
+  --color-text-muted: light-dark(#6b6588, #ab94fc);
+  --color-border: light-dark(
+    #ece8f5,
+    color-mix(in oklab, #c7b8fd 12%, transparent)
+  );
+  --color-border-strong: light-dark(
+    #d8d2e8,
+    color-mix(in oklab, #c7b8fd 22%, transparent)
+  );
 
-  --color-mauve: #e0aaff;
-  --color-mauve-100: #360055;
-  --color-mauve-200: #6b00a9;
-  --color-mauve-300: #a100fe;
-  --color-mauve-400: #c054ff;
-  --color-mauve-500: #e0aaff;
-  --color-mauve-600: #e6baff;
-  --color-mauve-700: #eccbff;
-  --color-mauve-800: #f2dcff;
-  --color-mauve-900: #f9eeff;
+  --color-primary: light-dark(#724cf9, #8e71fb);
+  --color-primary-strong: light-dark(#3a0ca3, #ab94fc);
+  --color-primary-hover: light-dark(#5a30e8, #a582f6);
+  --color-primary-soft: light-dark(
+    #e3dbfe,
+    color-mix(in oklab, #724cf9 22%, transparent)
+  );
+  --color-primary-fg: #ffffff;
 
-  /* Semantic aliases used across the app */
-  --color-primary: #9d4edd;      /* lavender_purple */
-  --color-primary-soft: #f2dcff; /* mauve-800 */
-  --color-accent: #7b2cbf;       /* royal_violet */
-  --color-accent-soft: #e5d2f5;  /* royal_violet-900 */
-  --color-surface-dark: #10002b; /* dark_amethyst */
+  --color-accent: light-dark(#f94e9b, #fa71af);
+  --color-accent-soft: light-dark(
+    #fedceb,
+    color-mix(in oklab, #f94e9b 22%, transparent)
+  );
+  --color-accent-fg: #ffffff;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-highlight: light-dark(#ffd21f, #ffdb4b);
+  --color-highlight-soft: light-dark(
+    #fff6d2,
+    color-mix(in oklab, #ffd21f 18%, transparent)
+  );
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Default: follow OS. Manual overrides on <html data-theme="…">
+ * pin the scheme, which in turn pins every `light-dark()` token. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 html,
@@ -108,5 +120,29 @@ body,
 }
 
 body {
-  @apply bg-white text-slate-900 dark:bg-dark-amethyst dark:text-mauve;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle ambient gradient — adds depth without screaming. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      60rem 40rem at 100% -10%,
+      color-mix(in oklab, var(--color-primary) 12%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 35rem at -10% 110%,
+      color-mix(in oklab, var(--color-accent) 10%, transparent),
+      transparent 60%
+    );
 }

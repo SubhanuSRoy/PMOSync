@@ -11,7 +11,13 @@ const tabs = [
 
 export function BottomTabBar() {
   return (
-    <nav className="fixed bottom-0 inset-x-0 border-t bg-white dark:bg-deep-amethyst dark:border-indigo-ink">
+    <nav
+      className={cn(
+        'fixed bottom-0 inset-x-0 z-30 border-t border-border',
+        'bg-surface/85 backdrop-blur-xl',
+        'pb-[env(safe-area-inset-bottom)]',
+      )}
+    >
       <ul className="grid grid-cols-4 max-w-md mx-auto">
         {tabs.map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
@@ -20,13 +26,24 @@ export function BottomTabBar() {
               end={end}
               className={({ isActive }) =>
                 cn(
-                  'flex flex-col items-center gap-1 py-2 text-xs',
-                  isActive ? 'text-primary' : 'text-slate-500'
+                  'group flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors',
+                  isActive ? 'text-primary' : 'text-text-muted hover:text-text-soft',
                 )
               }
             >
-              <Icon className="h-5 w-5" />
-              {label}
+              {({ isActive }) => (
+                <>
+                  <span
+                    className={cn(
+                      'flex h-7 w-12 items-center justify-center rounded-full transition-all',
+                      isActive && 'bg-primary-soft',
+                    )}
+                  >
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={isActive ? 2.4 : 1.8} />
+                  </span>
+                  {label}
+                </>
+              )}
             </NavLink>
           </li>
         ))}

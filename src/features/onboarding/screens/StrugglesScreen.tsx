@@ -25,8 +25,10 @@ export function StrugglesScreen() {
     <>
       <ProgressDots step={2} />
       <div className="flex-1 flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold">What do you want to track?</h2>
-        <p className="text-slate-600 dark:text-slate-300">Pick your top 3.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-text">
+          What do you want to track?
+        </h2>
+        <p className="text-text-muted">Pick your top 3.</p>
         <div className="grid grid-cols-2 gap-3 mt-2">
           {ALL.map((s) => {
             const selected = struggles.includes(s.value);
@@ -38,10 +40,10 @@ export function StrugglesScreen() {
                 onClick={() => toggleStruggle(s.value)}
                 disabled={disabled}
                 className={cn(
-                  'h-14 rounded-xl border-2 px-4 text-sm font-medium transition',
+                  'h-14 rounded-2xl border-2 px-4 text-sm font-semibold transition-all',
                   selected
-                    ? 'border-primary bg-primary-soft text-primary'
-                    : 'border-slate-200 text-slate-700 hover:border-slate-300',
+                    ? 'border-primary bg-primary-soft text-primary-strong shadow-sm shadow-primary/20'
+                    : 'border-border bg-surface text-text-soft hover:border-border-strong',
                   disabled && 'opacity-40',
                 )}
                 aria-pressed={selected}
@@ -52,7 +54,11 @@ export function StrugglesScreen() {
           })}
         </div>
       </div>
-      <Button onClick={() => nav('/onboarding/privacy')} disabled={!canContinue}>
+      <Button
+        onClick={() => nav('/onboarding/privacy')}
+        disabled={!canContinue}
+        className="w-full"
+      >
         Continue ({struggles.length}/3)
       </Button>
     </>

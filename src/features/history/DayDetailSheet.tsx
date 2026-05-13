@@ -26,7 +26,11 @@ export function DayDetailSheet({ date, log, onClose }: Props) {
       }}
       title={title}
       footer={
-        <Button className="w-full" onClick={() => nav(`/log/${dateKey}`)}>
+        <Button
+          variant={log ? 'primary' : 'accent'}
+          className="w-full"
+          onClick={() => nav(`/log/${dateKey}`)}
+        >
           {log ? 'Edit this day' : 'Add an entry'}
         </Button>
       }
@@ -34,7 +38,11 @@ export function DayDetailSheet({ date, log, onClose }: Props) {
       {log ? (
         <LogReadView log={log} />
       ) : (
-        <p className="py-6 text-center text-sm text-slate-500">No entry for this day.</p>
+        <div className="flex flex-col items-center gap-2 py-10 text-center">
+          <div className="h-12 w-12 rounded-full bg-surface-muted ring-1 ring-border" />
+          <p className="text-sm text-text-muted">No entry for this day.</p>
+          <p className="text-xs text-text-muted/80">Tap below to add one.</p>
+        </div>
       )}
     </Sheet>
   );

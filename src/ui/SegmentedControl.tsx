@@ -23,30 +23,33 @@ export function SegmentedControl<T extends string | number>({
   return (
     <div
       className={cn(
-        'inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800',
+        'inline-flex rounded-xl border border-border bg-surface-muted p-1',
         className,
       )}
       role="radiogroup"
       aria-label={ariaLabel}
     >
-      {options.map((o) => (
-        <button
-          key={String(o.value)}
-          type="button"
-          onClick={() => onChange(o.value)}
-          className={cn(
-            'flex-1 rounded-lg px-3 py-2 text-sm font-medium transition',
-            o.value === value
-              ? 'bg-white text-primary shadow-sm dark:bg-slate-700'
-              : 'text-slate-600 dark:text-slate-300',
-          )}
-          aria-pressed={o.value === value}
-          role="radio"
-          aria-checked={o.value === value}
-        >
-          {o.label}
-        </button>
-      ))}
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <button
+            key={String(o.value)}
+            type="button"
+            onClick={() => onChange(o.value)}
+            className={cn(
+              'flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-all',
+              active
+                ? 'bg-surface text-primary-strong shadow-sm shadow-vivid-royal-500/10'
+                : 'text-text-muted hover:text-text-soft',
+            )}
+            aria-pressed={active}
+            role="radio"
+            aria-checked={active}
+          >
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

@@ -72,26 +72,31 @@ export function LogPage() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit} className="space-y-6 pb-8">
-        <header className="flex items-center justify-between">
+        <header className="flex items-end justify-between">
           <div>
-            <h1 className="text-2xl font-semibold">
-              {isEditingPast ? format(parseISO(date), 'EEE, MMM d') : 'Today'}
-            </h1>
             {isEditingPast && (
               <button
                 type="button"
                 onClick={() => nav('/history')}
-                className="text-xs text-slate-500 underline"
+                className="mb-1 text-xs font-medium text-text-muted hover:text-primary"
               >
                 ← Back to history
               </button>
             )}
+            <h1 className="text-[28px] font-bold tracking-tight text-text">
+              {isEditingPast ? format(parseISO(date), 'EEE, MMM d') : 'Today'}
+            </h1>
+            <p className="mt-1 text-sm text-text-muted">
+              {isEditingPast ? 'Editing past entry' : "Capture how you're feeling."}
+            </p>
           </div>
-          <time className="text-sm text-slate-500">{date}</time>
+          <time className="text-[11px] uppercase tracking-widest text-text-muted">
+            {date}
+          </time>
         </header>
 
         <Card>
-          <h2 className="text-base font-semibold mb-4">Levers</h2>
+          <h2 className="text-base font-semibold mb-4 text-text">Levers</h2>
           <div className="space-y-5">
             <Controller
               control={control}
@@ -221,7 +226,7 @@ export function LogPage() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold mb-4">Responses</h2>
+          <h2 className="text-base font-semibold mb-4 text-text">Responses</h2>
           <div className="space-y-5">
             <ResponseRow name="responses.mood" label="Mood" max={5} />
             <ResponseRow name="responses.energy" label="Energy" max={10} />

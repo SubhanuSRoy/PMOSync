@@ -24,33 +24,50 @@ export function PrivacyScreen() {
     <>
       <ProgressDots step={3} />
       <div className="flex-1 flex flex-col gap-6 justify-center">
-        <h2 className="text-2xl font-semibold text-center">Your data stays here.</h2>
-        <ul className="space-y-4 text-slate-700 dark:text-slate-300">
-          <li className="flex gap-3">
-            <ShieldCheck className="text-primary mt-0.5 shrink-0" />
-            <span>
-              <strong>No account.</strong> Nothing to sign up for.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <WifiOff className="text-primary mt-0.5 shrink-0" />
-            <span>
-              <strong>No servers.</strong> Your logs live in your browser's local storage.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <Lock className="text-primary mt-0.5 shrink-0" />
-            <span>
-              <strong>Open source.</strong> The code is on GitHub — you can audit every byte.
-            </span>
-          </li>
+        <h2 className="text-2xl font-bold tracking-tight text-center text-text">
+          Your data stays here.
+        </h2>
+        <ul className="space-y-3 text-sm text-text-soft">
+          <PromiseItem icon={ShieldCheck} title="No account">
+            Nothing to sign up for.
+          </PromiseItem>
+          <PromiseItem icon={WifiOff} title="No servers">
+            Your logs live in your browser's local storage.
+          </PromiseItem>
+          <PromiseItem icon={Lock} title="Open source">
+            The code is on GitHub — you can audit every byte.
+          </PromiseItem>
         </ul>
-        <p className="text-xs text-center text-slate-500 px-4">
-          PMOSync is a wellness journal, not medical advice. Talk to your doctor about diagnoses and
-          treatment.
+        <p className="text-xs text-center text-text-muted px-4">
+          PMOSync is a wellness journal, not medical advice. Talk to your doctor
+          about diagnoses and treatment.
         </p>
       </div>
-      <Button onClick={finish}>Start tracking</Button>
+      <Button onClick={finish} className="w-full">
+        Start tracking
+      </Button>
     </>
+  );
+}
+
+function PromiseItem({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: typeof ShieldCheck;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="flex gap-3 rounded-2xl border border-border bg-surface p-4">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-strong">
+        <Icon className="h-4 w-4" />
+      </span>
+      <div>
+        <div className="font-semibold text-text">{title}</div>
+        <p className="text-text-muted">{children}</p>
+      </div>
+    </li>
   );
 }
