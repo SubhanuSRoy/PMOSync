@@ -1,15 +1,22 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppShell } from './shell/AppShell';
+import { Onboarding } from '@/features/onboarding/Onboarding';
+import { OnboardingGate } from '@/features/onboarding/OnboardingGate';
+import { LogPage } from '@/features/log/LogPage';
 
-const LogPage = () => <h1 className="text-xl font-semibold">Daily Log (Day 2)</h1>;
 const HistoryPage = () => <h1 className="text-xl font-semibold">History (Day 3)</h1>;
 const InsightsPage = () => <h1 className="text-xl font-semibold">Insights (Day 4)</h1>;
 const SettingsPage = () => <h1 className="text-xl font-semibold">Settings (Day 5)</h1>;
 
 export const router = createBrowserRouter([
+  { path: '/onboarding/*', element: <Onboarding /> },
   {
     path: '/',
-    element: <AppShell />,
+    element: (
+      <OnboardingGate>
+        <AppShell />
+      </OnboardingGate>
+    ),
     children: [
       { index: true, element: <LogPage /> },
       { path: 'history', element: <HistoryPage /> },
