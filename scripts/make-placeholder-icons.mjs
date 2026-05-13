@@ -2,8 +2,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
 
-// Brand color #7c6bd6
-const R = 0x7c, G = 0x6b, B = 0xd6;
+// Brand color #9d4edd (lavender_purple)
+const R = 0x9d, G = 0x4e, B = 0xdd;
 
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);

@@ -11,7 +11,7 @@ const tabs = [
 
 export function BottomTabBar() {
   return (
-    <nav className="fixed bottom-0 inset-x-0 border-t bg-white dark:bg-slate-900 dark:border-slate-800">
+    <nav className="fixed bottom-0 inset-x-0 border-t bg-white dark:bg-deep-amethyst dark:border-indigo-ink">
       <ul className="grid grid-cols-4 max-w-md mx-auto">
         {tabs.map(({ to, label, icon: Icon, end }) => (
           <li key={to}>
