@@ -5,8 +5,7 @@ import { OnboardingGate } from '@/features/onboarding/OnboardingGate';
 import { LogPage } from '@/features/log/LogPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
-
-const InsightsPage = () => <h1 className="text-xl font-semibold">Insights (Day 4)</h1>;
+import { InsightsPage } from '@/features/insights/InsightsPage';
 
 export const router = createBrowserRouter([
   { path: '/onboarding/*', element: <Onboarding /> },
