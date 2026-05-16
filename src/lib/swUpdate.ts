@@ -16,7 +16,13 @@ export function registerServiceWorker(): void {
   const updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
+      // Fixed id: if a second update lands while the user is still on
+      // the same session, sonner replaces this toast in place rather
+      // than stacking a stale duplicate on top. updateSW() always
+      // targets the latest waiting SW regardless of which call to
+      // onNeedRefresh produced the visible toast.
       toast('Update available', {
+        id: 'sw-update',
         description: 'A new version of PMOSync is ready.',
         action: {
           label: 'Refresh',
