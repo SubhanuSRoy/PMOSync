@@ -7,6 +7,7 @@ import { Button } from '@/ui/Button';
 import { Sheet } from '@/ui/Sheet';
 import { cn } from '@/lib/cn';
 import { getDebugLog } from '@/lib/debugLog';
+import { versionLine } from '@/lib/version';
 import { useDemoStore } from '@/features/insights/demoStore';
 import { detectPlatform } from '@/lib/platform';
 import {
@@ -133,7 +134,8 @@ export function SettingsPage() {
           <HeartPulse className="h-4 w-4" /> Medical disclaimer &amp; privacy
         </a>
         <p className="pt-2 text-xs">
-          PMOSync v1.0.0 — MIT licensed. Your data never leaves this device.
+          PMOSync <span className="font-mono">{versionLine()}</span> — MIT licensed.
+          Your data never leaves this device.
         </p>
       </Card>
 

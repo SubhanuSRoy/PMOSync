@@ -1,3 +1,5 @@
+import { versionLine } from './version';
+
 interface LogEntry {
   ts: string;
   level: 'error' | 'warn';
@@ -13,12 +15,28 @@ export function recordDebug(level: LogEntry['level'], message: string): void {
   if (BUFFER.length > MAX) BUFFER.shift();
 }
 
-/** Render the buffer as plain text for the Settings "Debug log" view. */
+function header(): string {
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown';
+  return [
+    `PMOSync ${versionLine()}`,
+    `Generated ${new Date().toISOString()}`,
+    `UA: ${ua}`,
+  ].join('\n');
+}
+
+/**
+ * Render the buffer as plain text for the Settings "Debug log" view.
+ * The header (version, commit, timestamp, UA) is always included so a
+ * pasted log identifies the build without the user having to add it.
+ */
 export function getDebugLog(): string {
-  if (BUFFER.length === 0) return 'No errors recorded this session.';
-  return BUFFER.map(
-    (e) => `[${e.ts}] ${e.level.toUpperCase()}: ${e.message}`,
-  ).join('\n');
+  const body =
+    BUFFER.length === 0
+      ? 'No errors recorded this session.'
+      : BUFFER.map(
+          (e) => `[${e.ts}] ${e.level.toUpperCase()}: ${e.message}`,
+        ).join('\n');
+  return `${header()}\n\n${body}`;
 }
 
 /**
