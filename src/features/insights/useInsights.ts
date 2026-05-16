@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { subDays, format } from 'date-fns';
 import { dailyLogRepo } from '@/data/repositories/dailyLogRepo';
 import { toFeatureDay } from '@/lib/features';
+import { recordDebug } from '@/lib/debugLog';
 import type { Insight } from '@/lib/insights';
 import type { InsightsWorkerApi } from '@/workers/insights.worker';
 import { useDemoStore } from './demoStore';
@@ -20,6 +21,7 @@ function getWorker() {
 
 interface State {
   loading: boolean;
+  error: boolean;
   insights: Insight[];
   daysLogged: number;
 }
@@ -52,6 +54,7 @@ export function useInsights(): State {
     key: '',
     insights: [],
   });
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (!logs) return;
@@ -60,17 +63,25 @@ export function useInsights(): State {
       .compute(days)
       .then((res) => {
         if (!cancelled) setResult({ key: daysKey, insights: res });
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          recordDebug('error', `Insights worker failed: ${String(err)}`);
+          setErrorKey(daysKey);
+        }
       });
     return () => {
       cancelled = true;
     };
   }, [days, logs, daysKey]);
 
-  const loading = !logs || result.key !== daysKey;
+  const error = errorKey === daysKey;
+  const loading = !error && (!logs || result.key !== daysKey);
 
   return {
     loading,
-    insights: loading ? [] : result.insights,
+    error,
+    insights: loading || error ? [] : result.insights,
     daysLogged: logs?.length ?? 0,
   };
 }

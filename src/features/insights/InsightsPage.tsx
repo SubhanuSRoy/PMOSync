@@ -7,7 +7,7 @@ import { useDemoStore } from './demoStore';
 import { InsightCard } from './InsightCard';
 
 export function InsightsPage() {
-  const { insights, daysLogged, loading } = useInsights();
+  const { insights, daysLogged, loading, error } = useInsights();
   const demoEnabled = useDemoStore((s) => s.enabled);
   const toggleDemo = useDemoStore((s) => s.toggle);
 
@@ -47,10 +47,21 @@ export function InsightsPage() {
 
       {!isLocked && (
         <div className="space-y-4">
+          {error && (
+            <Card className="space-y-1">
+              <p className="text-sm font-medium text-text">
+                Couldn't compute insights
+              </p>
+              <p className="text-sm text-text-muted">
+                Something went wrong crunching your data. Reopen this tab to try
+                again — your logs are untouched.
+              </p>
+            </Card>
+          )}
           {loading && (
             <Card className="text-sm text-text-muted">Crunching numbers…</Card>
           )}
-          {!loading && insights.length === 0 && (
+          {!loading && !error && insights.length === 0 && (
             <Card className="text-sm text-text-muted">
               No strong patterns found yet. Keep logging — patterns sharpen with more
               data.

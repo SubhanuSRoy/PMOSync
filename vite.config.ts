@@ -20,8 +20,8 @@ export default defineConfig({
         short_name: 'PMOSync',
         description:
           'Find hidden links between your lifestyle and PCOS symptoms. Private, offline, open-source.',
-        theme_color: '#9d4edd',
-        background_color: '#10002b',
+        theme_color: '#3a0ca3',
+        background_color: '#0b0220',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

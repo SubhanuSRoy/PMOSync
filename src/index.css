@@ -98,6 +98,16 @@
     color-mix(in oklab, #ffd21f 18%, transparent)
   );
 
+  --color-danger: light-dark(#e11d48, #fb7185);
+  --color-danger-soft: light-dark(
+    #ffe4e6,
+    color-mix(in oklab, #e11d48 22%, transparent)
+  );
+  --color-danger-border: light-dark(
+    #fecdd3,
+    color-mix(in oklab, #e11d48 32%, transparent)
+  );
+
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 

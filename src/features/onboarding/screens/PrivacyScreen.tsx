@@ -5,6 +5,7 @@ import { Button } from '@/ui/Button';
 import { ProgressDots } from '../ProgressDots';
 import { useOnboardingStore } from '../store';
 import { userProfileRepo } from '@/data/repositories/userProfileRepo';
+import { InstallCard } from '@/features/install/InstallCard';
 
 export function PrivacyScreen() {
   const nav = useNavigate();
@@ -42,6 +43,7 @@ export function PrivacyScreen() {
           PMOSync is a wellness journal, not medical advice. Talk to your doctor
           about diagnoses and treatment.
         </p>
+        <InstallCard />
       </div>
       <Button onClick={finish} className="w-full">
         Start tracking

@@ -8,6 +8,7 @@ import { useMonthLogs } from './useMonthLogs';
 import { HeatDay } from './HeatDay';
 import { DayDetailSheet } from './DayDetailSheet';
 import { Legend } from './Legend';
+import { Skeleton } from '@/ui/Skeleton';
 import { cn } from '@/lib/cn';
 
 const NAV_BTN =
@@ -97,35 +98,46 @@ export function HistoryPage() {
           'shadow-lg shadow-vivid-royal-500/[0.04]',
         )}
       >
-        <DayPicker
-          mode="single"
-          month={month}
-          onMonthChange={setMonth}
-          selected={selected}
-          onSelect={setSelected}
-          showOutsideDays
-          weekStartsOn={1}
-          disabled={{ after: new Date() }}
-          components={{
-            DayButton: (props) => (
-              <HeatDay {...props} log={logs?.get(toKey(props.day.date))} />
-            ),
-          }}
-          classNames={{
-            root: 'w-full',
-            months: 'flex flex-col gap-3',
-            month: 'flex flex-col gap-3',
-            month_caption: 'sr-only',
-            nav: 'hidden',
-            month_grid: 'w-full border-collapse',
-            weekdays:
-              'grid grid-cols-7 mb-2 text-[10px] font-semibold uppercase tracking-widest text-text-muted',
-            weekday: 'h-6 flex items-center justify-center',
-            weeks: 'flex flex-col gap-2',
-            week: 'grid grid-cols-7 gap-2',
-            day: 'p-0',
-          }}
-        />
+        {logs === undefined ? (
+          <CalendarSkeleton />
+        ) : (
+          <>
+            <DayPicker
+              mode="single"
+              month={month}
+              onMonthChange={setMonth}
+              selected={selected}
+              onSelect={setSelected}
+              showOutsideDays
+              weekStartsOn={1}
+              disabled={{ after: new Date() }}
+              components={{
+                DayButton: (props) => (
+                  <HeatDay {...props} log={logs?.get(toKey(props.day.date))} />
+                ),
+              }}
+              classNames={{
+                root: 'w-full',
+                months: 'flex flex-col gap-3',
+                month: 'flex flex-col gap-3',
+                month_caption: 'sr-only',
+                nav: 'hidden',
+                month_grid: 'w-full border-collapse',
+                weekdays:
+                  'grid grid-cols-7 mb-2 text-[10px] font-semibold uppercase tracking-widest text-text-muted',
+                weekday: 'h-6 flex items-center justify-center',
+                weeks: 'flex flex-col gap-2',
+                week: 'grid grid-cols-7 gap-2',
+                day: 'p-0',
+              }}
+            />
+            {stats.logged === 0 && (
+              <p className="mt-3 text-center text-xs text-text-muted">
+                No entries this month — start logging to see your patterns here.
+              </p>
+            )}
+          </>
+        )}
       </div>
 
       <Legend />
@@ -180,6 +192,25 @@ function Stat({
       >
         {hint}
       </div>
+    </div>
+  );
+}
+
+function CalendarSkeleton() {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-7 gap-2">
+        {Array.from({ length: 7 }).map((_, i) => (
+          <Skeleton key={i} className="h-4" />
+        ))}
+      </div>
+      {Array.from({ length: 6 }).map((_, row) => (
+        <div key={row} className="grid grid-cols-7 gap-2">
+          {Array.from({ length: 7 }).map((_, col) => (
+            <Skeleton key={col} className="aspect-square rounded-xl" />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

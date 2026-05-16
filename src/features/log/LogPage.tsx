@@ -16,6 +16,11 @@ import { SegmentedControl } from '@/ui/SegmentedControl';
 import { dailyLogRepo } from '@/data/repositories/dailyLogRepo';
 import { emptyLevers, emptyResponses, type Levers, type Responses } from '@/data/types';
 import { todayKey } from '@/lib/date';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { subDays } from 'date-fns';
+import { currentStreak } from '@/lib/streak';
+import { toKey } from '@/lib/date';
+import { InstallCard } from '@/features/install/InstallCard';
 import { SupplementsField } from './SupplementsField';
 
 interface FormValues {
@@ -34,6 +39,12 @@ export function LogPage() {
   const today = todayKey();
   const date = dateParam ?? today;
   const isEditingPast = date !== today;
+
+  const streak = useLiveQuery(async () => {
+    const from = toKey(subDays(new Date(), 90));
+    const logs = await dailyLogRepo.getInRange(from, today);
+    return currentStreak(logs);
+  }, [today]) ?? 0;
 
   useEffect(() => {
     if (dateParam && (!isValid(parseISO(dateParam)) || dateParam > today)) {
@@ -72,6 +83,7 @@ export function LogPage() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={onSubmit} className="space-y-6 pb-8">
+        {!isEditingPast && <InstallCard dismissible />}
         <header className="flex items-end justify-between">
           <div>
             {isEditingPast && (
@@ -90,9 +102,19 @@ export function LogPage() {
               {isEditingPast ? 'Editing past entry' : "Capture how you're feeling."}
             </p>
           </div>
-          <time className="text-[11px] uppercase tracking-widest text-text-muted">
-            {date}
-          </time>
+          <div className="flex flex-col items-end gap-1.5">
+            <time className="text-[11px] uppercase tracking-widest text-text-muted">
+              {date}
+            </time>
+            {!isEditingPast && streak > 0 && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-highlight-soft px-2 py-0.5 text-[11px] font-semibold text-text"
+                aria-label={`${streak} day streak`}
+              >
+                🔥 {streak} day{streak === 1 ? '' : 's'}
+              </span>
+            )}
+          </div>
         </header>
 
         <Card>
