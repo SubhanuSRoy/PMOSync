@@ -12,8 +12,11 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // Prompt-based updates: the SW installs in the background, then we
+      // surface a toast and let the user trigger the reload. See
+      // src/lib/swUpdate.ts for the registration + onNeedRefresh wiring.
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'PMOSync — PCOS Pattern Finder',
@@ -41,8 +44,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true,
+        // No clientsClaim/skipWaiting: we want the new SW to stay in the
+        // 'waiting' state until the user accepts the refresh toast, so
+        // the page they're currently viewing never gets served half-new
+        // assets and never races a Dexie schema migration.
       },
       devOptions: { enabled: true, type: 'module' },
     }),
